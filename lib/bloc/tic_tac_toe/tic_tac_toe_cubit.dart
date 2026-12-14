@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:meta/meta.dart';
 part 'tic_tac_toe_state.dart';
@@ -7,12 +7,12 @@ part 'tic_tac_toe_state.dart';
 class TicTacToeCubit extends Cubit<TicTacToeState> {
   TicTacToeCubit() : super(TicTacToeInitial());
   static TicTacToeCubit get(context) => BlocProvider.of(context);
-  late int scourX;
-  late int scourY;
+  int scourX = 0;
+  int scourY = 0;
   late String currentPlayer;
-  String? SacendryPlayer;
+  String? sacendryPlayer;
   String? frindPlayer;
-  late bool gameEnd;
+  bool gameEnd = false;
 
   List<String> board = ['', '', '', '', '', '', '', '', ''];
   List<List<int>> winner = [
@@ -27,20 +27,20 @@ class TicTacToeCubit extends Cubit<TicTacToeState> {
   ];
   changeTurn() {
     if (currentPlayer == 'X') {
-      SacendryPlayer = 'O';
+      sacendryPlayer = 'O';
     } else {
-      SacendryPlayer = 'X';
+      sacendryPlayer = 'X';
     }
   }
 
   checkWinner() {
     for (var x in winner) {
-      String Pos1 = board[x[0]];
-      String Pos2 = board[x[1]];
-      String Pos3 = board[x[2]];
-      if (Pos1 == Pos2 && Pos2 == Pos3 && Pos1.isNotEmpty) {
+      String pos1 = board[x[0]];
+      String pos2 = board[x[1]];
+      String pos3 = board[x[2]];
+      if (pos1 == pos2 && pos2 == pos3 && pos1.isNotEmpty) {
         gameEnd = true;
-        if (Pos2 == currentPlayer) {
+        if (pos2 == currentPlayer) {
           scourX++;
           emit(TicTacToePlayerX());
         } else {
