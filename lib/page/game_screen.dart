@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tictactoc_app/bloc/tic_tac_toe/tic_tac_toe_cubit.dart';
 import 'package:tictactoc_app/component/app_bar.dart';
@@ -38,14 +38,14 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xfff6f9f8),
+      backgroundColor: const Color(0xfff6f9f8),
       appBar: AppBar(
           leading: IconButton(
               onPressed: () {
                 Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => HomeScreen(),
+                      builder: (context) => const HomeScreen(),
                     ));
                 BlocProvider.of<TicTacToeCubit>(context)
                     .restartGame(widget.currentPlayer);

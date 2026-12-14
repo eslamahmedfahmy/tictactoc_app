@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tictactoc_app/component/button_commponent.dart';
-import 'package:tictactoc_app/page/Pick_side.dart';
+import 'package:tictactoc_app/page/pick_side.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
               Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => PickSide(isAi: true),
+                    builder: (context) => const PickSide(isAi: true),
                   ));
             },
             buttonColor: Colors.blue,
@@ -43,7 +43,7 @@ class HomeScreen extends StatelessWidget {
               Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => PickSide(isAi: false),
+                    builder: (context) => const PickSide(isAi: false),
                   ));
             },
           )

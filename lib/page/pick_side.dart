@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tictactoc_app/component/button_commponent.dart';
 import 'package:tictactoc_app/page/game_screen.dart';
 
@@ -29,30 +29,22 @@ class _PickSideState extends State<PickSide> {
             height: 20,
           ),
           Image.asset('assets/logo.png'),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Radio(
-                value: 'X',
-                groupValue: currentPlayer,
-                onChanged: (value) {
-                  setState(() {
-                    currentPlayer = value;
-
-                  });
-                },
-              ),
-              Radio(
-                value: 'O',
-                groupValue: currentPlayer,
-                onChanged: (value) {
-                  setState(() {
-                    currentPlayer = value;
-
-                  });
-                },
-              ),
-            ],
+          // RadioGroup owns the selected value now; the per-radio groupValue and
+          // onChanged parameters are deprecated.
+          RadioGroup<String>(
+            groupValue: currentPlayer,
+            onChanged: (value) {
+              setState(() {
+                currentPlayer = value;
+              });
+            },
+            child: const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Radio<String>(value: 'X'),
+                Radio<String>(value: 'O'),
+              ],
+            ),
           ),
           const SizedBox(
             height: 20,

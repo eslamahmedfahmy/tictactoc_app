@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'dart:developer' as developer;
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tictactoc_app/bloc/tic_tac_toe/tic_tac_toe_cubit.dart';
 import 'package:tictactoc_app/component/icon_commponent.dart';
@@ -35,7 +37,7 @@ class _BoxCommponentState extends State<BoxCommponent> {
       cubit.board[index] = cubit.frindPlayer!;
       cubit.checkWinner();
       if (cubit.currentPlayer == cubit.frindPlayer) {
-        cubit.frindPlayer = cubit.SacendryPlayer;
+        cubit.frindPlayer = cubit.sacendryPlayer;
       } else {
         cubit.frindPlayer = cubit.currentPlayer;
       }
@@ -50,8 +52,8 @@ class _BoxCommponentState extends State<BoxCommponent> {
         BlocProvider.of<TicTacToeCubit>(context).checkWinner();
         if (!cubit.gameEnd && cubit.board.isNotEmpty) {
           int bast = BlocProvider.of<TicTacToeCubit>(context).getBestMove();
-          print(bast);
-          bast == -1 ? '' : cubit.board[bast] = cubit.SacendryPlayer!;
+          developer.log('best move: $bast', name: 'ai');
+          bast == -1 ? '' : cubit.board[bast] = cubit.sacendryPlayer!;
           cubit.checkWinner();
         }
       }
@@ -74,7 +76,7 @@ class _BoxCommponentState extends State<BoxCommponent> {
         var cubit = TicTacToeCubit.get(context);
         return Container(
           decoration: BoxDecoration(
-              color: Color(0xfffdfdfd),
+              color: const Color(0xfffdfdfd),
               borderRadius: BorderRadius.circular(22)),
           height: MediaQuery.of(context).size.height / 2,
           width: MediaQuery.of(context).size.height / 2,

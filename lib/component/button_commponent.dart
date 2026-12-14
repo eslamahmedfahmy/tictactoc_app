@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ButtonCommponent extends StatelessWidget {
   const ButtonCommponent(
@@ -16,7 +16,7 @@ class ButtonCommponent extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20,vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
             color: buttonColor,
