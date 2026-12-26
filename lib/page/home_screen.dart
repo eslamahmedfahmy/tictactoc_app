@@ -23,7 +23,7 @@ class HomeScreen extends StatelessWidget {
             height: 42,
           ),
           ButtonCommponent(
-            text: 'With Ai',
+            text: 'Play the computer',
             onTap: () {
               Navigator.pushReplacement(
                   context,
@@ -38,7 +38,7 @@ class HomeScreen extends StatelessWidget {
             height: 42,
           ),
           ButtonCommponent(
-            text: 'With a frind',
+            text: 'Play a friend',
             onTap: () {
               Navigator.pushReplacement(
                   context,

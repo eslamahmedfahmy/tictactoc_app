@@ -6,7 +6,6 @@ import 'package:tictactoc_app/component/box.dart';
 import 'package:tictactoc_app/component/button_commponent.dart';
 import 'package:tictactoc_app/page/home_screen.dart';
 
-
 class GameScreen extends StatefulWidget {
   const GameScreen(
       {super.key, required this.isAi, required this.currentPlayer});
@@ -17,22 +16,13 @@ class GameScreen extends StatefulWidget {
 }
 
 class _GameScreenState extends State<GameScreen> {
-  setInitWithFrind() {
-    var cubit = BlocProvider.of<TicTacToeCubit>(context);
-    widget.currentPlayer == 'X'
-        ? cubit.currentPlayer = 'X'
-        : cubit.currentPlayer = 'O';
-    cubit.frindPlayer = cubit.currentPlayer;
-    cubit.changeTurn();
-    cubit.gameEnd = false;
-    cubit.scourX = 0;
-    cubit.scourY = 0;
-  }
-
   @override
   void initState() {
-    setInitWithFrind();
     super.initState();
+    context.read<TicTacToeCubit>().startMatch(
+          playerMark: widget.currentPlayer,
+          isAi: widget.isAi,
+        );
   }
 
   @override
@@ -47,30 +37,24 @@ class _GameScreenState extends State<GameScreen> {
                     MaterialPageRoute(
                       builder: (context) => const HomeScreen(),
                     ));
-                BlocProvider.of<TicTacToeCubit>(context)
-                    .restartGame(widget.currentPlayer);
               },
               icon: const Icon(Icons.arrow_back))),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Padding(
-            padding:const EdgeInsets.symmetric(horizontal: 32),
-            child: AppBarComponent(isAi: widget.isAi ),
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: AppBarComponent(isAi: widget.isAi),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 20),
             child: BoxCommponent(isAi: widget.isAi),
           ),
           ButtonCommponent(
-            text: 'Resturt Game',
+            text: 'Restart game',
             onTap: () {
-              setState(
-                    () {
-                  BlocProvider.of<TicTacToeCubit>(context)
-                      .restartGame(widget.currentPlayer);
-                },
-              );
+              ScaffoldMessenger.of(context).clearSnackBars();
+              context.read<TicTacToeCubit>().restartRound();
             },
           )
         ],
