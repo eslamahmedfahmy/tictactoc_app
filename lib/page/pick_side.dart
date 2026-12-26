@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tictactoc_app/component/button_commponent.dart';
 import 'package:tictactoc_app/page/game_screen.dart';
 
-
 class PickSide extends StatefulWidget {
   const PickSide({super.key, required this.isAi});
 
@@ -12,7 +11,7 @@ class PickSide extends StatefulWidget {
 }
 
 class _PickSideState extends State<PickSide> {
-  String? currentPlayer ='X';
+  String currentPlayer = 'X';
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +34,7 @@ class _PickSideState extends State<PickSide> {
             groupValue: currentPlayer,
             onChanged: (value) {
               setState(() {
-                currentPlayer = value;
+                if (value != null) currentPlayer = value;
               });
             },
             child: const Row(
@@ -50,13 +49,13 @@ class _PickSideState extends State<PickSide> {
             height: 20,
           ),
           ButtonCommponent(
-            text: 'Coutinue',
+            text: 'Continue',
             onTap: () {
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
                   builder: (context) => GameScreen(
-                      isAi: widget.isAi, currentPlayer: currentPlayer!),
+                      isAi: widget.isAi, currentPlayer: currentPlayer),
                 ),
               );
             },

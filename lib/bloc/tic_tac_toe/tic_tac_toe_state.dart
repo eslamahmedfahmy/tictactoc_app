@@ -4,6 +4,11 @@ part of 'tic_tac_toe_cubit.dart';
 abstract class TicTacToeState {}
 
 class TicTacToeInitial extends TicTacToeState {}
-class TicTacToePlayerX extends TicTacToeState {}
-class TicTacToePlayerY extends TicTacToeState {}
-class TicTacToeGameEnd extends TicTacToeState {}
+
+class TicTacToeMove extends TicTacToeState {}
+
+class TicTacToePlayerWon extends TicTacToeState {}
+
+class TicTacToeOpponentWon extends TicTacToeState {}
+
+class TicTacToeDraw extends TicTacToeState {}
