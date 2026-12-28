@@ -47,7 +47,7 @@ dev_dependencies:
     sdk: flutter
   # Moved here from the flutter_launcher_icons block below, where it was
   # indented into the wrong section and never resolved.
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
 
 
 flutter_launcher_icons:
